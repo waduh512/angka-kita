@@ -1,0 +1,377 @@
+/* ANGKA KITA — Statistik Indonesia. Palet v3 TERAKOTA (26 Nov 2026): krem hangat,
+   merah bata, cokelat tua, emas hangat. Emas hanya untuk bidang/garis dekoratif,
+   bukan teks kecil (kontrasnya 2,25 — tidak lolos); teks memakai bata/cokelat. */
+:root {
+  --paper: #FBF3E7;
+  --ink: #2E211A;
+  --brick: #A63A22;
+  --brick-mid: #B4442C;
+  --brick-deep: #7A2E1C;
+  --brick-deep2: #5E2213;
+  --sand: #F0E2CE;
+  --gold: #D9A441;
+  --gold-soft: #F3D9A8;
+  --line: #E0CDB2;
+  --muted: #6E5F52;
+  --card: #FFFCF7;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--brick); }
+
+/* ---------- header & nav ---------- */
+.site-header { background: var(--brick-deep); color: var(--paper); border-bottom: 4px solid var(--gold); }
+.site-header .wrap { padding-top: 22px; padding-bottom: 6px; }
+.brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--paper);
+  text-decoration: none;
+}
+.tagline { margin: 2px 0 12px; font-size: 15px; color: #F0D9C0; }
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding-bottom: 0;
+  background: var(--brick-deep2);
+}
+.nav a {
+  color: #F2DDC4;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 10px 13px 11px;
+  border-bottom: 3px solid transparent;
+}
+.nav a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+.nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--gold); font-weight: 600; }
+
+/* ---------- main ---------- */
+#app { padding-top: 26px; padding-bottom: 40px; min-height: 60vh; }
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--brick);
+  margin: 0 0 6px;
+}
+.lede { font-size: 17px; color: #4A3A2E; margin: 0 0 24px; max-width: 720px; }
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  color: var(--brick);
+  margin: 34px 0 4px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--line);
+}
+.rule-ico { width: 16px; height: 16px; vertical-align: -2px; }
+
+/* ---------- hero atas Beranda: teks + ilustrasi kepulauan 3D ---------- */
+.hero-top { display: flex; gap: 22px; align-items: center; margin: 0 0 6px; }
+.hero-intro { flex: 1 1 auto; min-width: 0; }
+.hero-intro .lede { margin-bottom: 0; }
+.hero-illo {
+  flex: 0 0 430px;
+  margin: 0;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px 6px;
+  box-shadow: 0 2px 10px rgba(122, 46, 28, 0.06);
+  overflow: hidden;
+}
+.hero-illo svg { display: block; width: 100%; height: auto; }
+.illo-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--brick);
+  margin: 2px 2px 6px;
+}
+.hero-illo figcaption { font-size: 12px; color: var(--muted); margin: 4px 2px; line-height: 1.45; }
+h3 { font-size: 17px; color: var(--brick); margin: 20px 0 6px; }
+.section-note { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+
+/* ---------- KPI cards ---------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 18px 0 6px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brick);
+  border-radius: 10px;
+  padding: 16px 18px 14px;
+  box-shadow: 0 2px 10px rgba(122, 46, 28, 0.07);
+}
+.kpi-icon { float: right; margin: -2px -2px 4px 8px; line-height: 0; }
+.kpi-icon svg { width: 26px; height: 26px; display: block; }
+.kpi:nth-child(even) { border-top-color: var(--gold); }
+.kpi:nth-child(3n+2) { background: #F7EBD8; }
+.kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kpi-value {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 44px;
+  line-height: 1.1;
+  color: var(--brick);
+  margin: 4px 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-value .unit { font-size: 20px; color: var(--brick-mid); }
+.kpi-sub { font-size: 14px; color: #4A3A2E; }
+.src { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+
+/* ---------- meaning box ---------- */
+.meaning {
+  background: var(--sand);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin: 14px 0;
+  font-style: italic;
+  color: #5A3A28;
+}
+.meaning b { font-style: normal; }
+
+/* ---------- chart cards ---------- */
+.chart-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px 8px;
+  margin: 12px 0;
+  box-shadow: 0 2px 10px rgba(122, 46, 28, 0.06);
+}
+.chart-card h3 { margin-top: 0; }
+.chart-card svg { display: block; width: 100%; height: auto; }
+
+/* hero chart: kepala bata gelap + angka besar, grafik area di bawahnya */
+.hero-chart { padding: 0; overflow: hidden; margin: 16px 0 6px; }
+.hero-head {
+  background: var(--brick);
+  color: var(--paper);
+  padding: 13px 18px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.hero-head h3 { margin: 0; color: var(--paper); font-size: 18px; }
+.hero-head .hero-num {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gold-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hero-head .hero-num small { font-size: 14px; font-weight: 400; color: #F0D9C0; }
+.hero-body { padding: 12px 18px 8px; }
+.hero-body .controls { margin: 0 0 4px; }
+
+/* strip sorotan: tiga fakta cepat di atas latar bata gelap */
+.spotlight {
+  background: var(--brick-deep);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 20px 0 6px;
+}
+.spotlight .spot b {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--gold-soft);
+  font-variant-numeric: tabular-nums;
+}
+.spotlight .spot span { font-size: 13.5px; color: #F2DDC4; line-height: 1.4; display: block; margin-top: 2px; }
+
+/* panel seksi: latar pasir membungkus satu blok (mis. peta ubin) */
+.panel {
+  background: var(--sand);
+  border-radius: 12px;
+  padding: 16px 18px 12px;
+  margin: 14px 0;
+  box-shadow: 0 2px 10px rgba(122, 46, 28, 0.05);
+}
+.panel h2 { margin-top: 0; border-bottom-color: var(--line); }
+
+/* ---------- pills / controls ---------- */
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.pill {
+  border: 1px solid var(--brick);
+  background: transparent;
+  color: var(--brick);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.pill:hover { background: var(--sand); }
+.pill[aria-pressed="true"] { background: var(--brick); color: #fff; }
+.search {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  width: min(320px, 100%);
+  background: #fff;
+  color: var(--ink);
+}
+.search:focus { outline: 2px solid var(--brick); outline-offset: 1px; }
+
+/* ---------- tile map ---------- */
+.tilemap-scroll { overflow-x: auto; margin: 10px 0 4px; }
+.tilemap { display: flex; flex-wrap: wrap; gap: 5px; }
+.tile {
+  min-width: 0;
+  height: 62px;
+  border: 1px solid rgba(46,33,26,0.18);
+  border-radius: 7px;
+  padding: 5px 4px 4px;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+}
+.tile .t-name { font-size: 11px; font-weight: 700; line-height: 1.15; }
+.tile .t-val { font-size: 11px; font-variant-numeric: tabular-nums; opacity: 0.92; }
+.tile[aria-pressed="true"] { outline: 3px solid var(--gold); outline-offset: 1px; box-shadow: 0 3px 10px rgba(122, 46, 28, 0.30); }
+.tile:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 3px 8px rgba(122, 46, 28, 0.25); }
+.tile { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.tile.dim { opacity: 0.28; }
+.legend { font-size: 13px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; margin: 4px 0 0; }
+.legend .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+.detail {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.detail h3 { margin: 0 0 4px; font-size: 19px; }
+.detail .stats { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 8px; }
+.detail .stat b { font-family: Georgia, serif; font-size: 22px; color: var(--brick); display: block; font-variant-numeric: tabular-nums; }
+.detail .stat span { font-size: 12.5px; color: var(--muted); }
+
+/* ---------- tables ---------- */
+table.data { width: 100%; border-collapse: collapse; background: #fff; font-size: 15px; margin: 10px 0; }
+table.data th, table.data td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+table.data th { background: var(--sand); color: var(--brick); font-size: 13.5px; }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data tbody tr:nth-child(even) { background: #FBF1E2; }
+table.data tbody tr:hover { background: #F5E8D3; }
+th.sortable button {
+  all: unset;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+th.sortable button:hover { text-decoration: underline; }
+.table-wrap { overflow-x: auto; }
+
+/* ---------- releases ---------- */
+.releases { list-style: none; margin: 10px 0; padding: 0; }
+.releases li {
+  display: flex;
+  gap: 16px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.releases time {
+  font-variant-numeric: tabular-nums;
+  color: var(--brick-deep);
+  background: #F7E3CE;
+  border: 1px solid #EBCFA9;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.releases .r-title { font-weight: 600; }
+.releases .r-src { color: var(--muted); font-size: 13.5px; }
+
+/* ---------- honesty / about ---------- */
+.note-box {
+  background: #FDF3E2;
+  border: 1px solid #EBCFA9;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.note-box h3 { margin-top: 0; color: var(--brick-deep); }
+.flags { padding-left: 20px; }
+.flags li { margin-bottom: 9px; }
+.flags li::marker { color: var(--gold); }
+.source-list { padding-left: 20px; }
+.source-list li { margin-bottom: 7px; }
+
+/* ---------- footer ---------- */
+.site-footer { background: var(--brick-deep); color: #EAD9C2; font-size: 14px; padding: 26px 0 30px; border-top: 4px solid var(--gold); }
+.site-footer a { color: var(--gold-soft); }
+.site-footer p { margin: 6px 0; max-width: 820px; }
+
+/* ---------- phone ---------- */
+@media (max-width: 720px) {
+  .brand { font-size: 27px; }
+  .tagline { font-size: 13.5px; }
+  .hero-top { flex-direction: column; align-items: stretch; gap: 12px; }
+  .hero-illo { flex-basis: auto; width: 100%; }
+  .nav { gap: 0; }
+  .nav a { padding: 9px 10px 10px; font-size: 14px; }
+  h1 { font-size: 26px; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi-value { font-size: 30px; }
+  .kpi-value .unit { font-size: 16px; }
+  .tile { height: 54px; }
+  .tile .t-name { font-size: 10px; }
+  .releases li { flex-direction: column; gap: 1px; }
+  #app { padding-top: 20px; }
+  .spotlight { grid-template-columns: 1fr; gap: 12px; padding: 14px 16px; }
+  .spotlight .spot b { font-size: 26px; }
+  .hero-head .hero-num { font-size: 22px; }
+  .hero-body .controls .pill { padding: 8px 16px; font-size: 15px; }
+  .panel { padding: 12px 12px 8px; }
+  /* label arsir 2020–2025 terlalu kecil di layar HP — sembunyikan, arsirnya tetap ada */
+  .shade-label { display: none; }
+}
+@media (max-width: 420px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .tile { height: 50px; }
+}
